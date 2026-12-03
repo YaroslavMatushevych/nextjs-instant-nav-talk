@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+build
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+
+# Written live by app/api/thanks-invocation/route.ts during the on-stage
+# demo. Real output from a real run, not something to ship pre-baked.
+components/slides/thanks-content.json
+
+# Raw logs from the internal Zoopla repo: not for the public repo.
+demos/zoopla-web-ldp-measurements/
