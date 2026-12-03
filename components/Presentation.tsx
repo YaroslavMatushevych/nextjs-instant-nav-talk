@@ -8,6 +8,7 @@ import PrefetchShiftSlide from "./slides/PrefetchShiftSlide";
 import BeforeAfterDiffSlide from "./slides/BeforeAfterDiffSlide";
 import WaysToFixSlide from "./slides/WaysToFixSlide";
 import PrefetchTriggerSlide from "./slides/PrefetchTriggerSlide";
+import ThreeNavigationsSlide from "./slides/ThreeNavigationsSlide";
 import NavigationMechanicsSlide from "./slides/NavigationMechanicsSlide";
 import ZooplaMeasurementsSlide from "./slides/ZooplaMeasurementsSlide";
 import V0CaseStudySlide from "./slides/V0CaseStudySlide";
@@ -49,6 +50,10 @@ const slides: { id: string; label: string; component: React.ReactElement; steps?
   {
     id: "before-after-diff", label: "The Fix", component: <BeforeAfterDiffSlide />,
     notes: "This is the same page as the two demo routes you are about to see, written both ways, with its two real API calls. The listing call does not depend on cookies. The account call sends the visitor's cookies, so it must never be cached. On the left, the old model. The page reads cookies, and that one call makes the whole route dynamic. There is no error and no warning: the listing, which could have been cached, is rebuilt on every request, because the route is all or nothing. On the right, Cache Components. Two choices replace that one silent decision. The account call is streamed behind Suspense, because it needs your cookies. The listing is cached with use cache and sits in the shell, which is built at build time and prefetched. I want to be fair about one thing: a Suspense with a skeleton, on its own, is the same as streaming with loading.js in the old model. The new part is use cache plus the shell. The real zoopla-web listing page change is the first step: the body moves into a Suspense, and the listing data would move into use cache next. Getting there also needed three small changes in shared code: the footer year, usePathname in the providers, and a Suspense around the header. And a warning for a real rollout: Cache Components is a global flag, and about a hundred other routes still use settings it rejects.",
+  },
+  {
+    id: "three-navigations", label: "Three Ways to Navigate", component: <ThreeNavigationsSlide />,
+    notes: "Three ways to navigate, side by side. Classic: no prefetch, the click waits for the server, and the cookies are read at the click, so the data is fresh. Classic with prefetch equals true: the browser asks for the whole page ahead of the click, one server render per visible card, so the click reads a copy it already holds and makes no request. That is why it is so fast. The price: the cookies were read at prefetch time, so the copy is stale, up to five minutes. Instant: the default link prefetches one shell shared by every card. The shell and the listing are cached, the part that needs your cookies is read after the click, so it is always fresh. So it is not the whole page that is cached: it is the shell and the cacheable parts.",
   },
   {
     id: "live-demo", label: "Live Demo", component: <NavigationMechanicsSlide />,
